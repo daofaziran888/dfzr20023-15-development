@@ -6,7 +6,12 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
-        <button class="btn primary" data-testid="open-create" @click="openCreate">登记{{ meta.entity }}</button>
+        <button v-if="meta.key === 'harvest'" class="btn primary" type="button"
+                data-testid="open-allocation-workbench"
+                @click="router.push('/allocation?batch=H8')">
+          跨合同配货 · 确认出库
+        </button>
+        <button class="btn" :class="{ primary: meta.key !== 'harvest' }" data-testid="open-create" @click="openCreate">登记{{ meta.entity }}</button>
         <button class="btn" data-testid="export" @click="exportRows">导出{{ meta.name }}清单</button>
       </div>
     </header>
@@ -39,11 +44,11 @@
                       :data-testid="`action-${row.id}-${action}`"
                       @click="runAction(action, row)">{{ action }}</button>
               <button v-if="meta.key === 'harvest'" class="link"
-                      @click="navigateTo('aquafarm', row['养殖区'])">
+                      @click="navigateTo('aquafarm', String(row['养殖区'] ?? ''))">
                 → 养殖区
               </button>
               <button v-if="meta.key === 'disease_ctrl'" class="link"
-                      @click="navigateTo('aquafarm', row['养殖区'])">
+                      @click="navigateTo('aquafarm', String(row['养殖区'] ?? ''))">
                 → 养殖区
               </button>
             </div>

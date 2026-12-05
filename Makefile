@@ -1,4 +1,4 @@
-.PHONY: install backend frontend
+.PHONY: install backend frontend test verify-allocation
 
 install:
 	cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -9,3 +9,9 @@ backend:
 
 frontend:
 	cd frontend && npm run dev
+
+test:
+	cd backend && .venv/bin/python -m pytest tests -q
+
+verify-allocation:
+	cd backend && .venv/bin/python scripts/verify_allocation.py

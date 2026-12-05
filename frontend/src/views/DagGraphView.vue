@@ -65,8 +65,8 @@
           <td class="row-actions">
             <button v-for="act in meta.actions" :key="act" class="link"
                     :data-testid="`action-${row.id}-${act}`" @click="runAction(act, row)">{{ act }}</button>
-            <button class="link" @click="navigateTo('aquafarm', row['养殖区'])">→ 养殖区</button>
-            <button class="link" @click="navigateTo('feed_log', row['饲料批次'])">→ 饲料</button>
+            <button class="link" @click="navigateTo('aquafarm', String(row['养殖区'] ?? ''))">→ 养殖区</button>
+            <button class="link" @click="navigateTo('feed_log', String(row['饲料批次'] ?? ''))">→ 饲料</button>
           </td>
         </tr>
         <tr v-if="!rows.length"><td :colspan="meta.fields.length+2">暂无数据</td></tr>

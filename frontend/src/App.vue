@@ -30,6 +30,7 @@ const navItems = [
   { label: "环境观测", path: "/env_observe" },
   { label: "人员排班", path: "/schedule" },
   { label: "销售合同", path: "/sale_contract" },
+  { label: "跨合同配货", path: "/allocation" },
   { label: "船只调度", path: "/ship_schedule" },
   { label: "环境评估", path: "/env_assess" },
   { label: "溯源链", path: "/trace_link" },

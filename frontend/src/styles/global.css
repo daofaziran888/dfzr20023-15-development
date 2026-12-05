@@ -283,3 +283,271 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 跨合同配货工作台 ===== */
+.allocation-page .panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.allocation-page .panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #163e32;
+}
+.al-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 4px 0 12px;
+}
+.al-banner {
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.al-notice {
+  background: #e8f3ec;
+  border: 1px solid #b9d8c4;
+  color: #1d5c3f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.al-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.al-batch-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.al-batch-picker select {
+  font: inherit;
+  min-width: 320px;
+  padding: 8px 10px;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  background: #fff;
+}
+.al-toolbar-hint {
+  margin: 0;
+  flex: 1;
+  min-width: 260px;
+}
+.al-card-available {
+  border-top-color: #c8862b;
+}
+.al-card-available .stat-value {
+  color: #9a5b12;
+}
+.al-waterfall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.al-waterfall-title {
+  font-weight: 700;
+  color: #344e40;
+}
+.wf-chip {
+  background: #f0f4f1;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 12px;
+  white-space: nowrap;
+}
+.wf-free {
+  background: #e6ede7;
+  border-color: #9fbda9;
+  font-weight: 600;
+  color: #163e32;
+}
+.al-badge {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: #eef2f0;
+  color: #50665e;
+  border: 1px solid transparent;
+}
+.al-badge.ok { background: #dcefe2; color: #1d5c3f; border-color: #b9d8c4; }
+.al-badge.warn { background: #fdf0d9; color: #8a5a12; border-color: #f0d6a4; }
+.al-badge.bad { background: #fdecea; color: #b42318; border-color: #f5c6c0; }
+.al-badge.info { background: #e3edf7; color: #1f5a8f; border-color: #c2d8ee; }
+.al-badge.muted { background: #eef0ef; color: #5b6b63; border-color: #d8ded9; }
+.al-input {
+  width: 100%;
+  min-width: 120px;
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.al-kg { min-width: 110px; }
+.al-form-table .al-input { max-width: 220px; }
+.al-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.al-resend {
+  display: block;
+  font-size: 11px;
+  color: #8a5a12;
+}
+.al-result {
+  margin-top: 16px;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+}
+.al-result h4 { margin: 0 0 6px; font-size: 15px; }
+.al-msg-ok { color: #1d5c3f; font-size: 13px; line-height: 1.7; }
+.al-msg-cell { font-size: 12px; color: var(--muted); min-width: 16em; line-height: 1.6; }
+.al-contract-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.al-contract-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fbfcfb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.al-contract-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.al-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.al-kv dt { color: var(--muted); }
+.al-kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.al-emph { font-weight: 700; color: #175849; }
+.al-next {
+  margin: 0;
+  padding-left: 18px;
+  color: #41564d;
+  font-size: 12.5px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.al-card-actions { margin-top: auto; padding-top: 6px; }
+.al-check {
+  margin-top: 14px;
+  background: #f4f8f5;
+  border: 1px solid #b9d8c4;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.al-check h4 { margin: 0 0 8px; font-size: 14px; color: #163e32; }
+.al-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.al-check-row:last-child { border-bottom: 0; }
+.al-check-verdict { flex: 1; }
+.al-row-actions { flex-wrap: wrap; gap: 4px 10px; }
+.al-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.al-two-col .panel { margin: 0 0 14px; }
+.al-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.al-events li {
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  background: #f8faf8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.al-events time {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-family: "IBM Plex Mono", monospace;
+}
+.al-event-kind {
+  display: inline-block;
+  margin: 2px 6px 2px 0;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #e6ede7;
+  color: #344e40;
+  font-size: 11px;
+}
+.al-doc summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #163e32;
+  font-size: 14px;
+}
+.al-doc-body { margin-top: 10px; font-size: 13px; line-height: 1.8; color: #41564d; }
+.al-doc-body p { margin: 6px 0; }
+.al-modal { width: min(560px, 100%); }
+.al-modal-context {
+  background: #f4f8f5;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #344e40;
+}
+.al-modal-error { margin: 8px 0; }
+.allocation-page .link:disabled {
+  color: #9aa8a1;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+@media (max-width: 980px) {
+  .al-two-col { grid-template-columns: 1fr; }
+  .al-batch-picker select { min-width: 0; width: 100%; }
+}
